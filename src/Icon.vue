@@ -39,6 +39,7 @@ export type IconName =
 	| 'external-link'
 	| 'globe'
 	| 'globe-slash'
+	| 'smartphone'
 	| 'arrow'
 	| 'panel'
 
@@ -133,6 +134,7 @@ const paths: Record<IconName, IconPath[]> = {
 	globe: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20', 'M2 12h20'],
 	// globe crossed out (unpublish)
 	'globe-slash': ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20', 'M2 12h20', 'm2 2 20 20'],
+	smartphone: ['M7 2h10a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z', 'M12 18h.01'],
 	arrow: ['M19 12H5', 'm12 19-7-7 7-7'],
 	// sidebar on the left; rotate 180 = right
 	panel: ['M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2z', 'M9 3v18'],
