@@ -44,3 +44,14 @@ Vue 3 + Tailwind v4 component library, installed by apps from git tags (`github:
   `chore(release): vX.Y.Z` on the tag only (never pushed to `main`, so `package.json` version there is stale), GitHub
   release. Manual run can force the bump.
   Apps then bump the tag in their dependency.
+
+## Git workflow
+- **`dev`** = integration branch, **`main`** = released state (default branch on GitHub): every push to `main` may release, so it
+  only changes through a release PR.
+- **Work**: `git fetch origin --prune`, branch off the fresh `origin/dev` → PR into `dev` → rebase-merge (only when the user says
+  so) → delete branch. The release reads each commit, so keep them Conventional. Name the issue as `For #N`.
+- **Release, only when the user asks for it**: one PR `dev` → `main`, titled `Release vX.Y.Z` (the version `release.yml` will pick).
+  The body lists everything since the last release (`git log --no-merges origin/main..origin/dev`), grouped into features, fixes,
+  internal; what apps have to change first; a `Closes #N` line per finished issue (GitHub closes issues only from `main`).
+- **Merge the release PR with a merge commit** (`gh pr merge --merge`, only when the user says so), never rebase or squash: those
+  rewrite the commits, `dev` and `main` drift apart and the next release PR conflicts. Never delete `dev`.
