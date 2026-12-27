@@ -150,5 +150,5 @@ pnpm test
 New component: add it to `src/`, export it from `index.ts`, add a `playground/demos/<Name>.vue`.
 Try it in an app before release with `pnpm link ../nb-ui`.
 
-Releases are automatic on push to `main`, from Conventional Commits: `feat` → minor, `fix` and others → patch,
+Work goes into `dev`, a release is a PR `dev` → `main` (merge commit). Releases are automatic on push to `main`, from Conventional Commits: `feat` → minor, `fix` and others → patch,
 `!` or `BREAKING CHANGE` → major, only `docs`/`chore`/`ci`/`test`/`style`/`build` → no release.
