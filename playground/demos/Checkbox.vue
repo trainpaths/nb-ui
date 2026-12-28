@@ -19,6 +19,11 @@ const some = computed(() => picked.value.length > 0 && !allChecked.value)
 		<Checkbox label="Disabled" disabled />
 		<Checkbox label="Disabled on" disabled :model-value="true" />
 	</Variant>
+	<Variant label="labelPosition start (settings row)">
+		<div class="w-200">
+			<Checkbox v-model="agree" label="Image left" label-position="start" />
+		</div>
+	</Variant>
 	<Variant label="array model + indeterminate parent">
 		<div class="flex flex-col gap-6">
 			<Checkbox
