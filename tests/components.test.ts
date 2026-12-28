@@ -8,6 +8,7 @@ import Dropdown from '../src/Dropdown.vue'
 import Flag from '../src/Flag.vue'
 import FormField from '../src/FormField.vue'
 import Icon from '../src/Icon.vue'
+import InfoTip from '../src/InfoTip.vue'
 import Input from '../src/Input.vue'
 import Modal from '../src/Modal.vue'
 import Popover from '../src/Popover.vue'
@@ -174,6 +175,25 @@ describe('Tooltip', () => {
 		w.unmount()
 		document.body.removeEventListener('keydown', outer)
 		vi.useRealTimers()
+	})
+})
+
+describe('InfoTip', () => {
+	it('is a button described by its text, outside the label of a FormField', () => {
+		const w = mount(FormField, {
+			props: { label: 'Slug', info: 'Part of the address' },
+			slots: { default: () => h(Input) },
+		})
+		const button = w.find('button')
+		expect(button.attributes('aria-label')).toBe('Info')
+		expect(w.find(`#${button.attributes('aria-describedby')}`).text()).toBe('Part of the address')
+		expect(w.find('label').text()).toBe('Slug')
+		expect(w.find('label').attributes('for')).toBe(w.find('input').attributes('id'))
+	})
+
+	it('takes rich content', () => {
+		const w = mount(InfoTip, { slots: { default: () => h('strong', 'Bold') } })
+		expect(w.find('[role="tooltip"] strong').text()).toBe('Bold')
 	})
 })
 
