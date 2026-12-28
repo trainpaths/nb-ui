@@ -23,7 +23,9 @@ Vue 3 + Tailwind v4 component library, installed by apps from git tags (`github:
   `ToastContainer` `position` = fixed-position classes (default `top-16 right-16`).
 - Overlays: `Modal` (Teleport, focus trap/restore, `inheritAttrs: false` → attrs on the panel); `UnsavedChangesDialog`
   and `ConfirmDialog` are built on it. `Popover` (trigger slot props, Esc/outside click/focus-out close); `Dropdown` is built on it.
-  `Popover`/`Dropdown`/`Tooltip` position absolutely (no floating-ui): clipped by `overflow: hidden`. Popover
+  `Popover`/`Dropdown` position absolutely (no floating-ui): clipped by `overflow: hidden`. `Tooltip` = `popover="manual"` in the
+  top layer, placed by JS on show and scroll (flips, stays in the window); no display class on the tip, it would beat the closed
+  popover's `display: none`. `InfoTip` (info icon) is built on it, `FormField` `info` on that. Popover
   `placement="auto"` measures on open (trigger rect vs viewport, panel `offsetHeight`) and flips above; Dropdown passes
   `placement` through and has an `#item` slot.
 - `Flag.vue` multi-colour language flags (not in `Icon`: those are single-colour strokes); codes in `flags.ts`

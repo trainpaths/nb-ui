@@ -18,4 +18,9 @@ import Variant from '../Variant.vue'
 			<template #content><strong>Bold</strong> tooltip content</template>
 		</Tooltip>
 	</Variant>
+	<Variant label="not clipped by overflow: hidden">
+		<div class="flex w-120 justify-end overflow-hidden rounded-sm border border-gray-200 p-8">
+			<Tooltip text="Longer than the box it sits in, and still readable"><Button size="sm">Hover</Button></Tooltip>
+		</div>
+	</Variant>
 </template>
