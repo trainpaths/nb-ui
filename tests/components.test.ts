@@ -145,6 +145,36 @@ describe('Tooltip', () => {
 		w.unmount()
 		expect(button.getAttribute('aria-describedby')).toBe('field-msg')
 	})
+
+	it('opens in the top layer, stays while the pointer crosses to it, Escape closes only the tip', async () => {
+		vi.useFakeTimers()
+		const [showPopover, hidePopover, outer] = [vi.fn(), vi.fn(), vi.fn()]
+		Object.assign(HTMLElement.prototype, { showPopover, hidePopover })
+		const w = mount(Tooltip, {
+			props: { text: 'Hint', delay: 0 },
+			slots: { default: () => h('button') },
+			attachTo: document.body,
+		})
+		document.body.addEventListener('keydown', outer)
+		await w.trigger('mouseenter')
+		vi.runAllTimers()
+		expect(showPopover).toHaveBeenCalledOnce()
+		await w.trigger('mouseleave')
+		vi.advanceTimersByTime(50)
+		await w.trigger('mouseenter')
+		vi.runAllTimers()
+		// tabbing to an element out of view scrolls: that must not close it
+		window.dispatchEvent(new Event('scroll'))
+		expect(hidePopover).not.toHaveBeenCalled()
+		await w.find('button').trigger('keydown', { key: 'Escape' })
+		expect(hidePopover).toHaveBeenCalledOnce()
+		expect(outer).not.toHaveBeenCalled()
+		await w.find('button').trigger('keydown', { key: 'Escape' })
+		expect(outer).toHaveBeenCalledOnce()
+		w.unmount()
+		document.body.removeEventListener('keydown', outer)
+		vi.useRealTimers()
+	})
 })
 
 describe('Modal', () => {
