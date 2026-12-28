@@ -6,6 +6,7 @@ import { useField } from './useField'
 
 /**
  * Checkbox with label. `v-model` as boolean, or as an array together with `value` (checked = array contains it).
+ * `labelPosition="start"`: a settings row, label left and box at the right edge.
  * A real (visually hidden) native input keeps keyboard, forms and screen readers working.
  */
 const props = withDefaults(
@@ -14,6 +15,7 @@ const props = withDefaults(
 		value?: unknown
 		label?: string
 		description?: string
+		labelPosition?: 'start' | 'end'
 		indeterminate?: boolean
 		disabled?: boolean
 		invalid?: boolean
@@ -24,6 +26,7 @@ const props = withDefaults(
 		value: undefined,
 		label: undefined,
 		description: undefined,
+		labelPosition: 'end',
 		indeterminate: false,
 		disabled: false,
 		invalid: false,
@@ -54,8 +57,11 @@ const boxClasses = computed(() => {
 
 <template>
 	<label
-		class="inline-flex items-start gap-8 text-sm text-black"
-		:class="disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer'"
+		class="items-start gap-8 text-sm text-black"
+		:class="[
+			disabled ? 'cursor-not-allowed opacity-60' : 'cursor-pointer',
+			labelPosition === 'start' ? 'flex flex-row-reverse justify-between' : 'inline-flex',
+		]"
 	>
 		<input
 			:id="field.id.value"
