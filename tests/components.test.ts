@@ -8,6 +8,7 @@ import Dropdown from '../src/Dropdown.vue'
 import Flag from '../src/Flag.vue'
 import FormField from '../src/FormField.vue'
 import Icon from '../src/Icon.vue'
+import InfoTip from '../src/InfoTip.vue'
 import Input from '../src/Input.vue'
 import Modal from '../src/Modal.vue'
 import Popover from '../src/Popover.vue'
@@ -144,6 +145,55 @@ describe('Tooltip', () => {
 		const button = w.find('button').element
 		w.unmount()
 		expect(button.getAttribute('aria-describedby')).toBe('field-msg')
+	})
+
+	it('opens in the top layer, stays while the pointer crosses to it, Escape closes only the tip', async () => {
+		vi.useFakeTimers()
+		const [showPopover, hidePopover, outer] = [vi.fn(), vi.fn(), vi.fn()]
+		Object.assign(HTMLElement.prototype, { showPopover, hidePopover })
+		const w = mount(Tooltip, {
+			props: { text: 'Hint', delay: 0 },
+			slots: { default: () => h('button') },
+			attachTo: document.body,
+		})
+		document.body.addEventListener('keydown', outer)
+		await w.trigger('mouseenter')
+		vi.runAllTimers()
+		expect(showPopover).toHaveBeenCalledOnce()
+		await w.trigger('mouseleave')
+		vi.advanceTimersByTime(50)
+		await w.trigger('mouseenter')
+		vi.runAllTimers()
+		// tabbing to an element out of view scrolls: that must not close it
+		window.dispatchEvent(new Event('scroll'))
+		expect(hidePopover).not.toHaveBeenCalled()
+		await w.find('button').trigger('keydown', { key: 'Escape' })
+		expect(hidePopover).toHaveBeenCalledOnce()
+		expect(outer).not.toHaveBeenCalled()
+		await w.find('button').trigger('keydown', { key: 'Escape' })
+		expect(outer).toHaveBeenCalledOnce()
+		w.unmount()
+		document.body.removeEventListener('keydown', outer)
+		vi.useRealTimers()
+	})
+})
+
+describe('InfoTip', () => {
+	it('is a button described by its text, outside the label of a FormField', () => {
+		const w = mount(FormField, {
+			props: { label: 'Slug', info: 'Part of the address' },
+			slots: { default: () => h(Input) },
+		})
+		const button = w.find('button')
+		expect(button.attributes('aria-label')).toBe('Info')
+		expect(w.find(`#${button.attributes('aria-describedby')}`).text()).toBe('Part of the address')
+		expect(w.find('label').text()).toBe('Slug')
+		expect(w.find('label').attributes('for')).toBe(w.find('input').attributes('id'))
+	})
+
+	it('takes rich content', () => {
+		const w = mount(InfoTip, { slots: { default: () => h('strong', 'Bold') } })
+		expect(w.find('[role="tooltip"] strong').text()).toBe('Bold')
 	})
 })
 

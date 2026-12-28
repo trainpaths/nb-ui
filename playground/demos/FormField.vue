@@ -16,4 +16,12 @@ import Variant from '../Variant.vue'
 			</FormField>
 		</div>
 	</Variant>
+	<Variant label="info / aside slot">
+		<div class="w-280">
+			<FormField label="Meta title" info="Shown in the browser tab and in search results.">
+				<Input model-value="Home" />
+				<template #aside>4/70</template>
+			</FormField>
+		</div>
+	</Variant>
 </template>
