@@ -76,7 +76,7 @@ async function remove() {
 |---|---|
 | Actions | `Button`, `Link`, `Icon`, `CloseButton` |
 | Forms | `Form`, `FormField`, `Input`, `Select`, `Textarea`, `Checkbox`, `Switch`, `RadioGroup`, `TagInput` |
-| Overlays | `Modal`, `ConfirmDialog` + `useConfirm()`, `UnsavedChangesDialog` + `useUnsavedChanges()`, `Popover`, `Dropdown`, `Tooltip` |
+| Overlays | `Modal`, `ConfirmDialog` + `useConfirm()`, `UnsavedChangesDialog` + `useUnsavedChanges()`, `Popover`, `Dropdown`, `Tooltip`, `InfoTip` |
 | Feedback | `Alert`, `Toast`, `ToastContainer` + `useToast()`, `Spinner`, `Loading`, `Skeleton`, `ProgressBar` |
 | Display | `Card`, `Badge`, `Avatar`, `Flag` (language flags: en (UK), de, it, fr), `Tabs`, `Accordion`, `Table`, `Pagination`, `EmptyState`, `DescriptionList`, `DescriptionItem` |
 
@@ -116,7 +116,9 @@ Good to know:
 
 - `theme.css` sets `--spacing: 1px`, so all spacing utilities in your app are px (`p-16` = 16px).
 - Font is self-hosted Roboto. Change it with `--font-sans` in your `@theme`.
-- `Popover`, `Dropdown` and `Tooltip` are absolutely positioned, so an `overflow: hidden` ancestor clips them.
+- `Popover` and `Dropdown` are absolutely positioned, so an `overflow: hidden` ancestor clips them. `Tooltip` and `InfoTip` are
+  in the browser's top layer: nothing clips them.
+- Explanations: `InfoTip` next to a title, `info` on `FormField`. `hint` is for what has to stay visible.
   `Popover`/`Dropdown` `placement="auto"` opens above the trigger when the viewport has no room below.
 
 ## Overriding a component
