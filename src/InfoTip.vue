@@ -9,7 +9,7 @@ import { focusRing } from './styles'
  */
 withDefaults(
 	defineProps<{ text?: string; label?: string; size?: number; placement?: 'top' | 'bottom' | 'left' | 'right' }>(),
-	{ text: undefined, label: 'Info', size: 14, placement: 'bottom' },
+	{ text: undefined, label: 'Info', size: 16, placement: 'bottom' },
 )
 </script>
 
@@ -23,7 +23,7 @@ withDefaults(
 			type="button"
 			:aria-label="label"
 			:class="[
-				'inline-flex cursor-help! rounded-pill border-none bg-transparent p-2 text-gray-400 transition-colors hover:text-accent-dark',
+				'inline-flex cursor-help! rounded-pill border-none bg-transparent p-2 text-gray-500 transition-colors hover:text-accent-dark',
 				focusRing,
 			]"
 			data-testid="info-tip"

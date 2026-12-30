@@ -58,7 +58,12 @@ const paths: Record<IconName, IconPath[]> = {
 	minus: ['M5 12h14'],
 	plus: ['M12 5v14', 'M5 12h14'],
 	chevron: ['m15 18-6-6 6-6'],
-	info: ['M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', 'M12 16v-4', 'M12 8h.01'],
+	// thin ring, heavy i: readable at 16px
+	info: [
+		{ d: 'M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20z', width: 1.75 },
+		{ d: 'M12 17.5v-6.5', width: 2.5 },
+		{ d: 'M12 7h.01', width: 3.25 },
+	],
 	'alert-triangle': [
 		'm21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3z',
 		'M12 9v4',
